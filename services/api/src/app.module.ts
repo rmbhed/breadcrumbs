@@ -6,6 +6,11 @@ import { AppService } from './app.service';
 import { RecipeSourceModule } from './recipe-source/recipe-source.module';
 import { RecipeModule } from './recipe/recipe.module';
 import { HouseholdMemberModule } from './household-member/household-member.module';
+import { IngredientModule } from './ingredient/ingredient.module';
+import { RecipeIngredientModule } from './recipe-ingredient/recipe-ingredient.module';
+import { DinnerLogModule } from './dinner-log/dinner-log.module';
+import { EaterRatingModule } from './eater-rating/eater-rating.module';
+import { DigestReportModule } from './digest-report/digest-report.module';
 
 @Module({
   imports: [
@@ -23,6 +28,7 @@ import { HouseholdMemberModule } from './household-member/household-member.modul
         database: configService.get('DB_NAME'),
         entities: [__dirname + '/**/*.entity{.ts,.js}'],
         synchronize: true,
+        autoLoadEntities: true,
         ssl: configService.get('DB_SSL') === 'true' ? {
           rejectUnauthorized: false,
         } : false,
@@ -32,6 +38,11 @@ import { HouseholdMemberModule } from './household-member/household-member.modul
     RecipeSourceModule,
     RecipeModule,
     HouseholdMemberModule,
+    IngredientModule,
+    RecipeIngredientModule,
+    DinnerLogModule,
+    EaterRatingModule,
+    DigestReportModule,
   ],
   controllers: [AppController],
   providers: [AppService],
