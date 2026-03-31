@@ -1,5 +1,6 @@
-import { Entity, PrimaryGeneratedColumn, Column, ManyToOne, JoinColumn, CreateDateColumn } from 'typeorm';
+import { Entity, PrimaryGeneratedColumn, Column, ManyToOne, OneToMany, JoinColumn, CreateDateColumn } from 'typeorm';
 import { Recipe } from '../../recipe/entities/recipe.entity';
+import { EaterRating } from '../../eater-rating/entities/eater-rating.entity';
 
 @Entity()
 export class DinnerLog {
@@ -21,4 +22,7 @@ export class DinnerLog {
 
   @CreateDateColumn()
   createdAt: Date;
+
+  @OneToMany(() => EaterRating, eaterRating => eaterRating.dinnerLog)
+  eaterRatings: EaterRating[];
 }
