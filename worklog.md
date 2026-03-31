@@ -30,9 +30,7 @@ Completed 2026-03-29.
 
 * Created DinnerLog controller and service endpoint (tested with Postman).
 * Set up date/time filtering in DinnerLog findAll.
-
-Hour 2 — GET /dinner-logs with eager-loaded relations so you get the full object graph back (recipe, source, ratings, member names) in one call
-Hour 3 — First Jest unit tests for the DinnerLogService
+* Jest unit tests.
 
 ## Day 5: Repo cleanup and Terraform
 

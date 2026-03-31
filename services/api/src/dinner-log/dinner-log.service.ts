@@ -25,7 +25,7 @@ export class DinnerLogService {
   ) {}
 
   async create(dto: CreateDinnerLogDto): Promise<DinnerLog> {
-    const recipe = await this.recipeRepo.findOneByOrFail({ id: dto.recipeId })
+    const recipe = await this.recipeRepo.findOneBy({ id: dto.recipeId })
     if (!recipe) {
       throw new NotFoundException(`Recipe #${dto.recipeId} not found`);
     }
