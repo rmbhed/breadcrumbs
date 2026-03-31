@@ -1,6 +1,6 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository, DataSource } from 'typeorm';
+import { Repository, DataSource, Between, MoreThanOrEqual, LessThanOrEqual } from 'typeorm';
 import { CreateDinnerLogDto } from './dto/create-dinner-log.dto';
 import { UpdateDinnerLogDto } from './dto/update-dinner-log.dto';
 import { DinnerLog } from './entities/dinner-log.entity';
@@ -8,6 +8,7 @@ import { EaterRating } from '../eater-rating/entities/eater-rating.entity';
 import { Recipe } from '../recipe/entities/recipe.entity';
 import { HouseholdMember } from '../household-member/entities/household-member.entity';
 import { windowCount } from 'rxjs';
+import { FilterDinnerLogDto } from './dto/filter-dinner-log.dto';
 
 @Injectable()
 export class DinnerLogService {
@@ -58,8 +59,19 @@ export class DinnerLogService {
     return this.findOne(logId);
   }
 
-  async findAll(): Promise<DinnerLog[]> {
+  async findAll(filters: FilterDinnerLogDto): Promise<DinnerLog[]> {
+    const where: any = {};
+
+    if (filters.from && filters.to) {
+      where.cookedOn = Between(filters.from, filters.to)
+    } else if (filters.from) {
+      where.cookedOn = MoreThanOrEqual(filters.from);
+    } else if (filters.to) {
+      where.cookedOn = LessThanOrEqual(filters.to);
+    }
+
     return this.dinnerLogRepo.find({
+      where,
       relations: {
         recipe: { source: true },
         eaterRatings: { member: true },
