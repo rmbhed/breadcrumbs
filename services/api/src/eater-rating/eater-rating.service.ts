@@ -4,23 +4,22 @@ import { UpdateEaterRatingDto } from './dto/update-eater-rating.dto';
 
 @Injectable()
 export class EaterRatingService {
-  create(createEaterRatingDto: CreateEaterRatingDto) {
-    return 'This action adds a new eaterRating';
+  async create(createEaterRatingDto: CreateEaterRatingDto): Promise<any> {
+    return null;
   }
 
-  findAll() {
-    return `This action returns all eaterRating`;
+  async findAll(): Promise<any[]> {
+    return [];
   }
 
-  findOne(id: number) {
-    return `This action returns a #${id} eaterRating`;
+  async findOne(id: number): Promise<any> {
+    return null;
   }
 
-  update(id: number, updateEaterRatingDto: UpdateEaterRatingDto) {
-    return `This action updates a #${id} eaterRating`;
+  async update(id: number, updateEaterRatingDto: UpdateEaterRatingDto): Promise<any> {
+    return null;
   }
 
-  remove(id: number) {
-    return `This action removes a #${id} eaterRating`;
+  async remove(id: number): Promise<void> {
   }
 }

@@ -1,26 +1,40 @@
 import { Injectable } from '@nestjs/common';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Repository } from 'typeorm';
 import { CreateHouseholdMemberDto } from './dto/create-household-member.dto';
 import { UpdateHouseholdMemberDto } from './dto/update-household-member.dto';
+import { HouseholdMember } from './entities/household-member.entity';
+import { NotFoundException } from '@nestjs/common';
 
 @Injectable()
 export class HouseholdMemberService {
-  create(createHouseholdMemberDto: CreateHouseholdMemberDto) {
-    return 'This action adds a new householdMember';
+  constructor(
+    @InjectRepository(HouseholdMember)
+    private householdMemberRepo: Repository<HouseholdMember>,
+  ) {}
+
+  async create(createHouseholdMemberDto: CreateHouseholdMemberDto): Promise<any> {
+    return null;
   }
 
-  findAll() {
-    return `This action returns all householdMember`;
+  async findAll(): Promise<HouseholdMember[]> {
+    return this.householdMemberRepo.find({
+      order: { createdAt: 'DESC' },
+    });
   }
 
-  findOne(id: number) {
-    return `This action returns a #${id} householdMember`;
+  async findOne(id: number): Promise<HouseholdMember> {
+    const source = await this.householdMemberRepo.findOne({ where: { id } });
+    if (!source) {
+      throw new NotFoundException(`HouseholdMember #${id} not found`);
+    }
+    return source
   }
 
-  update(id: number, updateHouseholdMemberDto: UpdateHouseholdMemberDto) {
-    return `This action updates a #${id} householdMember`;
+  async update(id: number, updateHouseholdMemberDto: UpdateHouseholdMemberDto): Promise<any> {
+    return null;
   }
 
-  remove(id: number) {
-    return `This action removes a #${id} householdMember`;
+  async remove(id: number): Promise<void> {
   }
 }

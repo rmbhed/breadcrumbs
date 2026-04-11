@@ -14,6 +14,12 @@ async function seed() {
 
   const sourceRepo = app.get(getRepositoryToken(RecipeSource));
   const memberRepo = app.get(getRepositoryToken(HouseholdMember));
+  const existingMembers = await memberRepo.count();
+  if (existingMembers > 0) {
+    console.log('Database already seeded, skipping.');
+    await app.close();
+    return;
+  }
   const recipeRepo = app.get(getRepositoryToken(Recipe));
   const ingredientRepo = app.get(getRepositoryToken(Ingredient));
   const recipeIngredientRepo = app.get(getRepositoryToken(RecipeIngredient));

@@ -36,23 +36,10 @@ Completed 2026-03-29.
 
 * Filled in RecipeSourceService and tests.
   * Ordering of files to modify is: DTOs, Service (add injectable repo in constructor), controller, tests.
-
-
-Hour 2 — General review and cleanup
-
-Review all 8 entities for anything that feels off
-Make sure all modules have TypeOrmModule.forFeature() wired correctly
-Check that the seed script is idempotent (safe to run twice without creating duplicate data)
-Tidy up any TODO comments or dead code left by the CLI scaffolding
-
-
-
-Hour 3 — Terraform intro
-
-Install Terraform CLI (brew install terraform on Mac)
-Create infrastructure/main.tf, variables.tf, and outputs.tf
-Write Terraform resources describing what you already built manually: aws_vpc, aws_subnet, aws_security_group, aws_db_instance, aws_s3_bucket
-Run terraform init and terraform plan — the goal is a clean plan that describes your existing infrastructure, not to actually apply anything yet
+* Filled in stubs of all other services (plus actual find/findAll for household members)
+* Terraform setup
+  * add tf resources for what we already created manually.
+  * amazon cred command: `aws sts get-caller-identity --profile breadcrumbs-dev`
 
 # Week 2
 

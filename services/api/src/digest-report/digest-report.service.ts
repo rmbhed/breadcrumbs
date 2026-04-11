@@ -4,23 +4,22 @@ import { UpdateDigestReportDto } from './dto/update-digest-report.dto';
 
 @Injectable()
 export class DigestReportService {
-  create(createDigestReportDto: CreateDigestReportDto) {
-    return 'This action adds a new digestReport';
+  async create(createDigestReportDto: CreateDigestReportDto): Promise<any> {
+    return null;
   }
 
-  findAll() {
-    return `This action returns all digestReport`;
+  async findAll(): Promise<any[]> {
+    return [];
   }
 
-  findOne(id: number) {
-    return `This action returns a #${id} digestReport`;
+  async findOne(id: number): Promise<any> {
+    return null;
   }
 
-  update(id: number, updateDigestReportDto: UpdateDigestReportDto) {
-    return `This action updates a #${id} digestReport`;
+  async update(id: number, updateDigestReportDto: UpdateDigestReportDto): Promise<any> {
+    return null;
   }
 
-  remove(id: number) {
-    return `This action removes a #${id} digestReport`;
+  async remove(id: number): Promise<void> {
   }
 }

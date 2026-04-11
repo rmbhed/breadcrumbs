@@ -4,23 +4,22 @@ import { UpdateRecipeDto } from './dto/update-recipe.dto';
 
 @Injectable()
 export class RecipeService {
-  create(createRecipeDto: CreateRecipeDto) {
-    return 'This action adds a new recipe';
+  async create(createRecipeDto: CreateRecipeDto): Promise<any> {
+    return null;
   }
 
-  findAll() {
-    return `This action returns all recipe`;
+  async findAll(): Promise<any[]> {
+    return [];
   }
 
-  findOne(id: number) {
-    return `This action returns a #${id} recipe`;
+  async findOne(id: number): Promise<any> {
+    return null;
   }
 
-  update(id: number, updateRecipeDto: UpdateRecipeDto) {
-    return `This action updates a #${id} recipe`;
+  async update(id: number, updateRecipeDto: UpdateRecipeDto): Promise<any> {
+    return null;
   }
 
-  remove(id: number) {
-    return `This action removes a #${id} recipe`;
+  async remove(id: number): Promise<void> {
   }
 }
