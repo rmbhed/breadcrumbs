@@ -32,6 +32,8 @@ Completed 2026-03-29.
 * Set up date/time filtering in DinnerLog findAll.
 * Jest unit tests.
 
+Completed 2026-03-30.
+
 ## Day 5: Repo cleanup and Terraform
 
 * Filled in RecipeSourceService and tests.
@@ -40,6 +42,8 @@ Completed 2026-03-29.
 * Terraform setup
   * add tf resources for what we already created manually.
   * amazon cred command: `aws sts get-caller-identity --profile breadcrumbs-dev`
+
+Completed 2026-04-10.
 
 # Week 2
 
@@ -50,34 +54,16 @@ Building a scraper to automatically get info from recipe sites.
 * Flask scraper setup with recipe_scraper (what a cool library!)
 * SQLAlchemy write layer for scraped data
 
+Completed 2026-04-10.
+
 ## Day 2: SQS + Celery
 
-Hour 1 — AWS SQS setup
-
-In the AWS console, provision a standard SQS queue: breadcrumbs-scrape-queue
-Provision a dead-letter queue (DLQ): breadcrumbs-scrape-dlq
-Configure the main queue to send failed messages to the DLQ after 3 attempts
-Note down the queue URL — you'll need it for Celery config
-
-
-Hour 2 — Celery wiring
-
-Install Celery and the SQS transport: celery, celery[sqs], boto3
-Configure Celery to use SQS as the broker in your Flask app
-Convert the scrape logic into a Celery task: scrape_recipe.delay(url)
-Test that posting a URL enqueues a message visible in the SQS console
-
-
-Hour 3 — End-to-end test
-
-Run the Celery worker locally: celery -A app.celery worker
-POST a URL to your Flask endpoint and watch the Celery worker pick it up
-Verify the scraped recipe and ingredients land in your local Postgres
-Deliberately cause a failure (bad URL) and verify the message ends up in the DLQ
+* Set up SQS for DLQ and scraping queue.
+* Set up Celery app and tasks.py.
+* Make Celery not retry certain failures.
+* Wire up the RecipeSource create method to fire off a request to the scraper.
 
 ## Day 3: NestJS -> Celery Handoff
-
-
 
 Hour 1 — NestJS scrape trigger
 
@@ -85,14 +71,12 @@ Add a scrapeUrl method to RecipeSourceService in NestJS
 When a new RecipeSource of type url is created, call the Flask /scrape endpoint via HTTP (use @nestjs/axios)
 Store the recipe source first, then fire the scrape request asynchronously — don't make the user wait for it
 
-
 Hour 2 — Scrape status endpoint
 
 Add a scrape_status column to the Recipe entity: pending | scraping | done | failed
 NestJS endpoint: GET /recipes/:id/scrape-status
 Flask worker updates the status in Postgres as it progresses through the scrape
 Test the full flow: POST a URL to NestJS → status starts as pending → worker runs → status becomes done
-
 
 Hour 3 — Integration testing
 

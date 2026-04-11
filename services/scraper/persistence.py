@@ -1,9 +1,11 @@
 from typing import Optional
 from database import get_session, Recipe, Ingredient, RecipeIngredient, RecipeSource
 from scraper import extract_ingredient_name
+from models import ScrapedRecipe
 from sqlalchemy.exc import IntegrityError
+from datetime import datetime
 
-def save_scraped_recipe(url: str, title: str, ingredients: list[str], cuisine: Optional[str], source_id: int) -> Recipe:
+def save_scraped_recipe(scraped_recipe: ScrapedRecipe, source_id: int, scraped_at: Optional[datetime] = None) -> Recipe:
     session = get_session()
     try:
         # Find the existing recipe source
@@ -12,14 +14,21 @@ def save_scraped_recipe(url: str, title: str, ingredients: list[str], cuisine: O
             raise ValueError(f"RecipeSource #{source_id} not found")
 
         # Create or find the recipe
-        recipe = session.query(Recipe).filter_by(name=title, sourceId=source_id).first()
+        recipe = session.query(Recipe).filter_by(name=scraped_recipe.title, sourceId=source_id).first()
         if not recipe:
-            recipe = Recipe(name=title, cuisineTag=cuisine, sourceId=source_id)
+            recipe = Recipe(name=scraped_recipe.title, cuisineTag=scraped_recipe.cuisine, sourceId=source_id, scrapedAt=scraped_at)
             session.add(recipe)
             session.flush()  # get the recipe.id without committing
-        
+        else:
+            recipe.cuisineTag = scraped_recipe.cuisine
+            recipe.scrapedAt = scraped_at
+            session.flush()
+            # Delete existing ingredient links so we can re-add fresh ones
+            session.query(RecipeIngredient).filter_by(recipeId=recipe.id).delete()
+            session.flush()
+            
         # Create or find each ingredient and link to recipe
-        for raw in ingredients:
+        for raw in scraped_recipe.ingredients:
             name = extract_ingredient_name(raw)
             if not name:
                 continue

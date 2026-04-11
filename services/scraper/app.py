@@ -2,6 +2,8 @@ from flask import Flask, jsonify, request
 from dotenv import load_dotenv
 from scraper import scrape_recipe
 from persistence import save_scraped_recipe
+from tasks import scrape_recipe_url
+
 import os
 
 load_dotenv()
@@ -23,21 +25,13 @@ def scrape():
     url = data['url']
     source_id = data['source_id']
 
-    scraped = scrape_recipe(url)
-
-    recipe = save_scraped_recipe(
-        url=url,
-        title=scraped['title'],
-        ingredients=scraped['ingredients'],
-        cuisine=scraped['cuisine'],
-        source_id=source_id,
-    )
+    task = scrape_recipe_url.delay(url, source_id)
 
     return jsonify({
-        'recipe_id': recipe['id'],
-        'title': recipe['name'],
-        'ingredients_count': len(scraped['ingredients']),
-        'cuisine': scraped['cuisine'],
+        'task_id': task.id,
+        'status': 'queued',
+        'url': url,
+        'source_id': source_id,
     })
 
 

@@ -1,6 +1,7 @@
 from typing import Optional
 from recipe_scrapers import scrape_me
 from recipe_scrapers._exceptions import WebsiteNotImplementedError, NoSchemaFoundInWildMode
+from models import ScrapedRecipe
 import re
 
 UNITS = {
@@ -16,18 +17,16 @@ UNITS = {
 def scrape_recipe(url: str) -> dict:
     try:
         scraper = scrape_me(url)
-        return {
-            'title': scraper.title(),
-            'ingredients': [extract_ingredient_name(i) for i in scraper.ingredients()],
-            'cuisine': _safe_cuisine(scraper),
-        }
+        return ScrapedRecipe(
+            scraper.title(),
+            [extract_ingredient_name(i) for i in scraper.ingredients()],
+            _safe_cuisine(scraper))
     except WebsiteNotImplementedError:
         scraper = scrape_me(url, wild_mode=True)
-        return {
-            'title': scraper.title(),
-            'ingredients': [extract_ingredient_name(i) for i in scraper.ingredients()],
-            'cuisine': _safe_cuisine(scraper),
-        }
+        return ScrapedRecipe(
+            scraper.title(),
+            [extract_ingredient_name(i) for i in scraper.ingredients()],
+            _safe_cuisine(scraper))
     
 def _safe_cuisine(scraper) -> Optional[str]:
     try:

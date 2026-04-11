@@ -1,4 +1,4 @@
-from sqlalchemy import create_engine, Column, Integer, String, Text, Boolean, Date, Enum, ForeignKey
+from sqlalchemy import create_engine, Column, Integer, String, Text, Boolean, Date, DateTime, Enum, ForeignKey
 from sqlalchemy.orm import declarative_base, sessionmaker, relationship
 from dotenv import load_dotenv
 import os
@@ -30,6 +30,7 @@ class Recipe(Base):
     name = Column(String, nullable=False)
     cuisineTag = Column(String)
     sourceId = Column(Integer, ForeignKey('recipe_source.id'))
+    scrapedAt = Column(DateTime, nullable=True)
     source = relationship('RecipeSource')
 
 class Ingredient(Base):

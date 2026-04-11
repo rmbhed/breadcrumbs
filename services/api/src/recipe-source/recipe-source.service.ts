@@ -1,6 +1,7 @@
 import { Injectable, NotFoundException, BadRequestException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
+import { HttpService } from '@nestjs/axios';
 import { CreateRecipeSourceDto } from './dto/create-recipe-source.dto';
 import { UpdateRecipeSourceDto } from './dto/update-recipe-source.dto';
 import { RecipeSource, RecipeSourceType } from './entities/recipe-source.entity';
@@ -10,6 +11,7 @@ export class RecipeSourceService {
   constructor(
     @InjectRepository(RecipeSource)
     private recipeSourceRepo: Repository<RecipeSource>,
+    private readonly httpService: HttpService,
   ) {}
 
   async create(dto: CreateRecipeSourceDto): Promise<RecipeSource> {
@@ -21,7 +23,23 @@ export class RecipeSourceService {
     }
 
     const source = this.recipeSourceRepo.create(dto);
-    return this.recipeSourceRepo.save(source);
+    const saved = await this.recipeSourceRepo.save(source);
+
+    // Fire and forget — don't await, don't block the response
+    if (saved.type === RecipeSourceType.URL && saved.url) {
+      this.triggerScrape(saved.id, saved.url);
+    }
+    return saved
+  }
+
+  private triggerScrape(sourceId: number, url: string): void {
+    const scraperUrl = process.env.SCRAPER_URL ?? 'http://localhost:5001';
+    this.httpService
+      .post(`${scraperUrl}/scrape`, { source_id: sourceId, url })
+      .subscribe({
+        next: () => { },
+        error: (err) => console.error(`Failed to trigger scrape for source ${sourceId}: ${err.message}`),
+      });
   }
 
   async findAll(type?: RecipeSourceType): Promise<RecipeSource[]> {
