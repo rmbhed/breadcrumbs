@@ -34,13 +34,8 @@ Completed 2026-03-29.
 
 ## Day 5: Repo cleanup and Terraform
 
-Hour 1 — First Jest unit tests
-
-Write unit tests for DinnerLogService using Jest's mocking utilities
-Mock the TypeORM repository so tests don't need a real database
-Test the create and findAll methods
-Run npm run test and get to green
-
+* Filled in RecipeSourceService and tests.
+  * Ordering of files to modify is: DTOs, Service (add injectable repo in constructor), controller, tests.
 
 
 Hour 2 — General review and cleanup
