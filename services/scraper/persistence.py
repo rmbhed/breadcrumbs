@@ -1,0 +1,54 @@
+from typing import Optional
+from database import get_session, Recipe, Ingredient, RecipeIngredient, RecipeSource
+from scraper import extract_ingredient_name
+from sqlalchemy.exc import IntegrityError
+
+def save_scraped_recipe(url: str, title: str, ingredients: list[str], cuisine: Optional[str], source_id: int) -> Recipe:
+    session = get_session()
+    try:
+        # Find the existing recipe source
+        source = session.query(RecipeSource).filter_by(id=source_id).first()
+        if not source:
+            raise ValueError(f"RecipeSource #{source_id} not found")
+
+        # Create or find the recipe
+        recipe = session.query(Recipe).filter_by(name=title, sourceId=source_id).first()
+        if not recipe:
+            recipe = Recipe(name=title, cuisineTag=cuisine, sourceId=source_id)
+            session.add(recipe)
+            session.flush()  # get the recipe.id without committing
+        
+        # Create or find each ingredient and link to recipe
+        for raw in ingredients:
+            name = extract_ingredient_name(raw)
+            if not name:
+                continue
+            ingredient = session.query(Ingredient).filter_by(name=name).first()
+            if not ingredient:
+                ingredient = Ingredient(name=name, category=None)
+                session.add(ingredient)
+                session.flush()
+
+            # Only add the link if it doesn't already exist
+            existing_link = session.query(RecipeIngredient).filter_by(
+                recipeId=recipe.id,
+                ingredientId=ingredient.id
+            ).first()
+
+            if not existing_link:
+                link = RecipeIngredient(
+                    recipeId=recipe.id,
+                    ingredientId=ingredient.id,
+                    quantity=None,
+                    unit=None,
+                )
+                session.add(link)
+
+        session.commit()
+
+        return {'id': recipe.id, 'name': recipe.name}
+    except Exception as e:
+        session.rollback()
+        raise e
+    finally:
+        session.close()

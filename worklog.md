@@ -45,28 +45,10 @@ Completed 2026-03-29.
 
 ## Day 1: Flask Scraper Service
 
-Hour 1 — Flask project setup
-
-Create services/scraper/ directory in your monorepo
-Set up a Python virtual environment and install dependencies: Flask, recipe-scrapers, SQLAlchemy, psycopg2, python-dotenv
-Create a basic Flask app with a health check endpoint
-Verify it runs locally on port 5001
-
-
-Hour 2 — Recipe scraper endpoint
-
-Install and explore the recipe-scrapers library — it handles parsing recipe websites automatically
-Build POST /scrape — accepts a URL, uses recipe-scrapers to extract title, ingredients, and cuisine
-Return structured JSON: title, ingredients list, cuisine tag, source URL
-Test it manually against a real Feasting at Home URL and an NYT Cooking URL
-
-
-Hour 3 — SQLAlchemy write layer
-
-Define SQLAlchemy models mirroring your NestJS entities (Recipe, Ingredient, RecipeIngredient)
-Wire up a database session using your existing local Docker Postgres
-After a successful scrape, write the recipe and ingredients to the database
-Verify the data appears in psql after a test scrape
+Building a scraper to automatically get info from recipe sites.
+* Flask project setup
+* Flask scraper setup with recipe_scraper (what a cool library!)
+* SQLAlchemy write layer for scraped data
 
 ## Day 2: SQS + Celery
 
