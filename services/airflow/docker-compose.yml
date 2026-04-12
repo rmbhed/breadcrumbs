@@ -1,0 +1,32 @@
+version: '3.8'
+services:
+  airflow:
+    image: apache/airflow:2.9.3
+    environment:
+      - AIRFLOW__CORE__EXECUTOR=SequentialExecutor
+      - AIRFLOW__DATABASE__SQL_ALCHEMY_CONN=sqlite:////opt/airflow/airflow.db
+      - AIRFLOW__CORE__LOAD_EXAMPLES=false
+      - AIRFLOW__WEBSERVER__SECRET_KEY=breadcrumbs-dev-secret
+      - _AIRFLOW_WWW_USER_CREATE=true
+      - _AIRFLOW_WWW_USER_USERNAME=admin
+      - _AIRFLOW_WWW_USER_PASSWORD=Breadcrumbs123!
+      - _AIRFLOW_WWW_USER_FIRSTNAME=Rebecca
+      - _AIRFLOW_WWW_USER_LASTNAME=H
+      - _AIRFLOW_WWW_USER_EMAIL=your@email.com
+      - _AIRFLOW_WWW_USER_ROLE=Admin
+      - DB_HOST=host.docker.internal
+      - DB_PORT=5432
+      - DB_NAME=breadcrumbs
+      - DB_USER=breadcrumbs
+      - DB_PASSWORD=bcpwd123$
+      - AWS_PROFILE=breadcrumbs-dev
+      - S3_BUCKET=breadcrumbs-assets-rmbh-768102455419-us-east-1-an
+      - AWS_DEFAULT_REGION=us-east-1
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ./logs:/opt/airflow/logs
+      - ./requirements.txt:/requirements.txt
+      - ~/.aws:/home/airflow/.aws:ro
+    ports:
+      - "8080:8080"
+    command: bash -c "pip install -r /requirements.txt && airflow standalone"

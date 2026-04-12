@@ -1,0 +1,130 @@
+[2026-04-12T20:13:57.104+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-04-12T20:13:57.150+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: weekly_digest_prep.write_to_s3 scheduled__2026-04-05T20:00:00+00:00 [queued]>
+[2026-04-12T20:13:57.160+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: weekly_digest_prep.write_to_s3 scheduled__2026-04-05T20:00:00+00:00 [queued]>
+[2026-04-12T20:13:57.161+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 2
+[2026-04-12T20:13:57.183+0000] {taskinstance.py:2330} INFO - Executing <Task(PythonOperator): write_to_s3> on 2026-04-05 20:00:00+00:00
+[2026-04-12T20:13:57.198+0000] {standard_task_runner.py:64} INFO - Started process 154 to run task
+[2026-04-12T20:13:57.205+0000] {standard_task_runner.py:90} INFO - Running: ['airflow', 'tasks', 'run', 'weekly_digest_prep', 'write_to_s3', 'scheduled__2026-04-05T20:00:00+00:00', '--job-id', '7', '--raw', '--subdir', 'DAGS_FOLDER/weekly_digest_prep.py', '--cfg-path', '/tmp/tmpueyr_a31']
+[2026-04-12T20:13:57.207+0000] {standard_task_runner.py:91} INFO - Job 7: Subtask write_to_s3
+[2026-04-12T20:13:57.271+0000] {task_command.py:426} INFO - Running <TaskInstance: weekly_digest_prep.write_to_s3 scheduled__2026-04-05T20:00:00+00:00 [running]> on host 3075af670ac9
+[2026-04-12T20:13:57.363+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='breadcrumbs' AIRFLOW_CTX_DAG_ID='weekly_digest_prep' AIRFLOW_CTX_TASK_ID='write_to_s3' AIRFLOW_CTX_EXECUTION_DATE='2026-04-05T20:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-04-05T20:00:00+00:00'
+[2026-04-12T20:13:57.365+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-04-12T20:13:58.089+0000] {tokens.py:305} INFO - Loading cached SSO token for breadcrumbs
+[2026-04-12T20:13:58.301+0000] {tokens.py:299} WARNING - SSO token refresh attempt failed
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/botocore/tokens.py", line 297, in _refresh_access_token
+    return self._attempt_create_token(token)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/botocore/tokens.py", line 256, in _attempt_create_token
+    response = self._client.create_token(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/botocore/client.py", line 565, in _api_call
+    return self._make_api_call(operation_name, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/botocore/client.py", line 1021, in _make_api_call
+    raise error_class(parsed_response, operation_name)
+botocore.errorfactory.InvalidGrantException: An error occurred (InvalidGrantException) when calling the CreateToken operation: 
+[2026-04-12T20:13:58.303+0000] {credentials.py:541} WARNING - Refreshing temporary credentials failed during mandatory refresh period.
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/botocore/credentials.py", line 538, in _protected_refresh
+    metadata = self._refresh_using()
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/botocore/credentials.py", line 685, in fetch_credentials
+    return self._get_cached_credentials()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/botocore/credentials.py", line 695, in _get_cached_credentials
+    response = self._get_credentials()
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/botocore/credentials.py", line 2150, in _get_credentials
+    token = initial_token_data.get_frozen_token().token
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/botocore/tokens.py", line 82, in get_frozen_token
+    self._refresh()
+  File "/home/airflow/.local/lib/python3.12/site-packages/botocore/tokens.py", line 95, in _refresh
+    self._protected_refresh()
+  File "/home/airflow/.local/lib/python3.12/site-packages/botocore/tokens.py", line 122, in _protected_refresh
+    raise TokenRetrievalError(
+botocore.exceptions.TokenRetrievalError: Error when retrieving token from sso: Token has expired and refresh failed
+[2026-04-12T20:13:58.305+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-04-12T20:13:58.307+0000] {taskinstance.py:2905} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 465, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 432, in _execute_callable
+    return execute_callable(context=context, **execute_callable_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/baseoperator.py", line 401, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/python.py", line 235, in execute
+    return_value = self.execute_callable()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/python.py", line 252, in execute_callable
+    return self.python_callable(*self.op_args, **self.op_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/airflow/dags/weekly_digest_prep.py", line 122, in write_to_s3
+    s3.put_object(
+  File "/home/airflow/.local/lib/python3.12/site-packages/botocore/client.py", line 565, in _api_call
+    return self._make_api_call(operation_name, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/botocore/client.py", line 1001, in _make_api_call
+    http, parsed_response = self._make_request(
+                            ^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/botocore/client.py", line 1027, in _make_request
+    return self._endpoint.make_request(operation_model, request_dict)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/botocore/endpoint.py", line 119, in make_request
+    return self._send_request(request_dict, operation_model)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/botocore/endpoint.py", line 198, in _send_request
+    request = self.create_request(request_dict, operation_model)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/botocore/endpoint.py", line 134, in create_request
+    self._event_emitter.emit(
+  File "/home/airflow/.local/lib/python3.12/site-packages/botocore/hooks.py", line 412, in emit
+    return self._emitter.emit(aliased_event_name, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/botocore/hooks.py", line 256, in emit
+    return self._emit(event_name, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/botocore/hooks.py", line 239, in _emit
+    response = handler(**kwargs)
+               ^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/botocore/signers.py", line 105, in handler
+    return self.sign(operation_name, request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/botocore/signers.py", line 190, in sign
+    auth = self.get_auth_instance(**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/botocore/signers.py", line 310, in get_auth_instance
+    frozen_credentials = credentials.get_frozen_credentials()
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/botocore/credentials.py", line 634, in get_frozen_credentials
+    self._refresh()
+  File "/home/airflow/.local/lib/python3.12/site-packages/botocore/credentials.py", line 522, in _refresh
+    self._protected_refresh(is_mandatory=is_mandatory_refresh)
+  File "/home/airflow/.local/lib/python3.12/site-packages/botocore/credentials.py", line 538, in _protected_refresh
+    metadata = self._refresh_using()
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/botocore/credentials.py", line 685, in fetch_credentials
+    return self._get_cached_credentials()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/botocore/credentials.py", line 695, in _get_cached_credentials
+    response = self._get_credentials()
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/botocore/credentials.py", line 2150, in _get_credentials
+    token = initial_token_data.get_frozen_token().token
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/botocore/tokens.py", line 82, in get_frozen_token
+    self._refresh()
+  File "/home/airflow/.local/lib/python3.12/site-packages/botocore/tokens.py", line 95, in _refresh
+    self._protected_refresh()
+  File "/home/airflow/.local/lib/python3.12/site-packages/botocore/tokens.py", line 122, in _protected_refresh
+    raise TokenRetrievalError(
+botocore.exceptions.TokenRetrievalError: Error when retrieving token from sso: Token has expired and refresh failed
+[2026-04-12T20:13:58.319+0000] {taskinstance.py:1206} INFO - Marking task as UP_FOR_RETRY. dag_id=weekly_digest_prep, task_id=write_to_s3, run_id=scheduled__2026-04-05T20:00:00+00:00, execution_date=20260405T200000, start_date=20260412T201357, end_date=20260412T201358
+[2026-04-12T20:13:58.336+0000] {standard_task_runner.py:110} ERROR - Failed to execute job 7 for task write_to_s3 (Error when retrieving token from sso: Token has expired and refresh failed; 154)
+[2026-04-12T20:13:58.364+0000] {local_task_job_runner.py:243} INFO - Task exited with return code 1
+[2026-04-12T20:13:58.390+0000] {taskinstance.py:3503} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-04-12T20:13:58.392+0000] {local_task_job_runner.py:222} INFO - ::endgroup::

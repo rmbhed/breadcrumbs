@@ -72,50 +72,14 @@ Completed 2026-04-11.
 
 Problem... I think I wanted "recipe source" to be, like, NYT Cooking. And Recipe itself to have the pointer within. So multiple recipes should be able to share the same "source" but they can't right now. That might be a refactor to do later.
 
-Hour 1 — NestJS scrape trigger
-
-Add a scrapeUrl method to RecipeSourceService in NestJS
-When a new RecipeSource of type url is created, call the Flask /scrape endpoint via HTTP (use @nestjs/axios)
-Store the recipe source first, then fire the scrape request asynchronously — don't make the user wait for it
-
-Hour 2 — Scrape status endpoint
-
-Add a scrape_status column to the Recipe entity: pending | scraping | done | failed
-NestJS endpoint: GET /recipes/:id/scrape-status
-Flask worker updates the status in Postgres as it progresses through the scrape
-Test the full flow: POST a URL to NestJS → status starts as pending → worker runs → status becomes done
-
-Hour 3 — Integration testing
-
-Test with several real URLs: a Feasting at Home recipe, an NYT Cooking recipe, and a bad URL
-Verify ingredients are populated correctly for each
-Check the DLQ in the AWS console for the failed URL
-Fix any data quality issues (missing cuisine tag, weird ingredient formatting)
+Completed 2026-04-12.
 
 ## Day 4: Airflow DAG
 
-Hour 1 — Airflow local setup
+* Set up airflow, it is buggy.
+* Had to use Docker, so... that.
+* Add a DAG for weekly digests.
 
-Install Airflow locally using the official pip install with constraints
-Run airflow standalone to get a local Airflow instance with the web UI
-Navigate to localhost:8080 and log in — explore the UI
-Understand the DAG file structure: DAGs live in a dags/ folder
-
-
-Hour 2 — Write the weekly digest DAG
-
-Create dags/weekly_digest_prep.py
-Task 1 (fetch_recent_logs): query the last 7 days of dinner_log rows via SQLAlchemy
-Task 2 (compute_aggregations): use Pandas to compute top ingredients, average ratings per recipe source, most cooked cuisine
-Task 3 (write_to_s3): write the aggregated JSON to your S3 bucket under digests/YYYY-MM-DD/data.json
-Set the DAG schedule to @weekly
-
-
-Hour 3 — Test the DAG locally
-
-Trigger the DAG manually from the Airflow UI
-Watch each task execute in the task log view
-Verify the JSON file appears in your S3 bucket
-Fix any task failures — common issues are SQLAlchemy connection strings and S3 permissions
+Completed 2026-04-12.
 
 ## Day 5: MWAA Developent

@@ -64,3 +64,15 @@ data "aws_s3_bucket" "assets" {
 data "aws_db_instance" "breadcrumbs" {
   db_instance_identifier = "${var.project}-db"
 }
+
+resource "aws_sqs_queue" "scrape_dlq" {
+  name = "breadcrumbs-scrape-dlq"
+}
+
+resource "aws_sqs_queue" "scrape_queue" {
+  name                       = "breadcrumbs-scrape-queue"
+  redrive_policy = jsonencode({
+    deadLetterTargetArn = aws_sqs_queue.scrape_dlq.arn
+    maxReceiveCount     = 3
+  })
+}

@@ -1,0 +1,6 @@
+apache-airflow==2.9.3
+pandas
+sqlalchemy
+psycopg2-binary
+boto3
+apache-airflow-providers-amazon
