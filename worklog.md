@@ -63,7 +63,14 @@ Completed 2026-04-10.
 * Make Celery not retry certain failures.
 * Wire up the RecipeSource create method to fire off a request to the scraper.
 
+Completed 2026-04-11.
+
 ## Day 3: NestJS -> Celery Handoff
+
+* Add scrape trigger from NestJS.
+* Add scrape status endpoint.
+
+Problem... I think I wanted "recipe source" to be, like, NYT Cooking. And Recipe itself to have the pointer within. So multiple recipes should be able to share the same "source" but they can't right now. That might be a refactor to do later.
 
 Hour 1 — NestJS scrape trigger
 

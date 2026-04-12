@@ -1,7 +1,6 @@
 from flask import Flask, jsonify, request
 from dotenv import load_dotenv
-from scraper import scrape_recipe
-from persistence import save_scraped_recipe
+from persistence import modify_recipe_scrape_status 
 from tasks import scrape_recipe_url
 
 import os
@@ -26,6 +25,7 @@ def scrape():
     source_id = data['source_id']
 
     task = scrape_recipe_url.delay(url, source_id)
+    modify_recipe_scrape_status(source_id, 'pending')
 
     return jsonify({
         'task_id': task.id,

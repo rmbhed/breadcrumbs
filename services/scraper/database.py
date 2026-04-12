@@ -31,6 +31,7 @@ class Recipe(Base):
     cuisineTag = Column(String)
     sourceId = Column(Integer, ForeignKey('recipe_source.id'))
     scrapedAt = Column(DateTime, nullable=True)
+    scrapeStatus = Column(String, nullable=True)
     source = relationship('RecipeSource')
 
 class Ingredient(Base):

@@ -4,6 +4,9 @@ from scraper import extract_ingredient_name
 from models import ScrapedRecipe
 from sqlalchemy.exc import IntegrityError
 from datetime import datetime
+import logging
+
+logger = logging.getLogger(__name__)
 
 def save_scraped_recipe(scraped_recipe: ScrapedRecipe, source_id: int, scraped_at: Optional[datetime] = None) -> Recipe:
     session = get_session()
@@ -56,6 +59,21 @@ def save_scraped_recipe(scraped_recipe: ScrapedRecipe, source_id: int, scraped_a
         session.commit()
 
         return {'id': recipe.id, 'name': recipe.name}
+    except Exception as e:
+        session.rollback()
+        raise e
+    finally:
+        session.close()
+
+def modify_recipe_scrape_status(source_id: int, status: str):
+    session = get_session()
+    try:
+        recipe = session.query(Recipe).filter_by(sourceId=source_id).first()
+        logger.info(f"_update_scrape_status: source_id={source_id}, found recipe={recipe}")
+        if recipe:
+            # We expect that it may not exist sometimes, if it's the recipe's first scrape.
+            recipe.scrapeStatus = status
+            session.commit()
     except Exception as e:
         session.rollback()
         raise e
